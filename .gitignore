@@ -1,0 +1,3 @@
+# Ignore agent files that are about local decisions
+.claude/
+
