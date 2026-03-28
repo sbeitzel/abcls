@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABC Notation — Prism Grammar Test Harness</title>
+
+  <!--
+    Prism.js — Coldark Cold theme (light).
+    Theme by Armand Philippot — https://github.com/ArmandPhilippot/coldark-prism
+    Prism.js — https://prismjs.com  (MIT licence)
+  -->
+  <style>
+    /* ── Coldark Cold theme for Prism.js ─────────────────────────────────────
+       Source: https://github.com/PrismJS/prism-themes (MIT)
+       Author: Armand Philippot <contact@armandphilippot.com>
+    */
+    code[class*="language-"],
+    pre[class*="language-"] {
+      color: #111b27;
+      background: none;
+      font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+      text-align: left;
+      white-space: pre;
+      word-spacing: normal;
+      word-break: normal;
+      word-wrap: normal;
+      line-height: 1.5;
+      -moz-tab-size: 4;
+      -o-tab-size: 4;
+      tab-size: 4;
+      -webkit-hyphens: none;
+      -moz-hyphens: none;
+      -ms-hyphens: none;
+      hyphens: none;
+    }
+    pre[class*="language-"]::-moz-selection,
+    pre[class*="language-"] ::-moz-selection,
+    code[class*="language-"]::-moz-selection,
+    code[class*="language-"] ::-moz-selection { background: #8da1b9; }
+    pre[class*="language-"]::selection,
+    pre[class*="language-"] ::selection,
+    code[class*="language-"]::selection,
+    code[class*="language-"] ::selection { background: #8da1b9; }
+    pre[class*="language-"] { padding: 1em; margin: 0.5em 0; overflow: auto; }
+    :not(pre) > code[class*="language-"],
+    pre[class*="language-"] { background: #e3eaf2; }
+    :not(pre) > code[class*="language-"] { padding: 0.1em 0.3em; border-radius: 0.3em; white-space: normal; }
+    .token.comment, .token.prolog, .token.doctype, .token.cdata { color: #3c526d; }
+    .token.punctuation { color: #111b27; }
+    .token.delimiter.important, .token.selector .parent,
+    .token.tag, .token.tag .token.punctuation { color: #006d6d; }
+    .token.attr-name, .token.boolean, .token.boolean.important,
+    .token.number, .token.constant, .token.selector .token.attribute { color: #755f00; }
+    .token.class-name, .token.key, .token.parameter,
+    .token.property, .token.property-access, .token.variable { color: #005a8e; }
+    .token.attr-value, .token.inserted, .token.color,
+    .token.selector .token.value, .token.string,
+    .token.string .token.url-link { color: #116b00; }
+    .token.builtin, .token.keyword-array, .token.package, .token.regex { color: #af00af; }
+    .token.function, .token.selector .token.class,
+    .token.selector .token.id { color: #7c00aa; }
+    .token.atrule .token.rule, .token.combinator, .token.keyword,
+    .token.operator, .token.pseudo-class, .token.pseudo-element,
+    .token.selector, .token.unit { color: #a04900; }
+    .token.deleted, .token.important { color: #c22f2e; }
+    .token.keyword-this, .token.this { color: #005a8e; }
+    .token.important, .token.keyword-this, .token.this, .token.bold { font-weight: bold; }
+    .token.delimiter.important { font-weight: inherit; }
+    .token.italic { font-style: italic; }
+    .token.entity { cursor: help; }
+
+    /* ── Page chrome ─────────────────────────────────────────────────────────
+       Palette drawn from Coldark Cold:
+         bg page  #d0dae7   text     #111b27   accent-1 #005a8e
+         bg code  #e3eaf2   muted    #3c526d   accent-2 #006d6d
+    */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #d0dae7;
+      color: #111b27;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      line-height: 1.6;
+    }
+
+    h1 { color: #005a8e; margin-bottom: 0.25rem; }
+    h2 { color: #006d6d; margin-top: 2.5rem; border-bottom: 1px solid #8da1b9; padding-bottom: 0.3rem; }
+    p  { color: #3c526d; }
+
+    .status-banner {
+      background: #e3eaf2;
+      border-left: 4px solid #a04900;
+      color: #a04900;
+      padding: 0.75rem 1rem;
+      margin: 1.5rem 0;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.9rem;
+    }
+
+    pre[class*="language-"] {
+      border-radius: 6px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .tune-count {
+      font-size: 0.8rem;
+      color: #3c526d;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ABC Notation — Prism Grammar Test Harness</h1>
+  <p>
+    This page is the test harness for
+    <code>prism-abc.js</code>, the <a href="https://prismjs.com">Prism.js</a>
+    syntax-highlighting grammar being developed as part of the
+    <strong>abcls</strong> project.
+    Load the grammar below to see highlighting applied to real ABC files.
+    Without it, Prism renders the blocks as plain monospace text — which is
+    itself useful for checking that the fallback is clean.
+  </p>
+
+  <div class="status-banner">
+    ℹ <code>prism-abc.js</code> is loaded. If blocks below are highlighted,
+    the grammar is working. If you see plain text, check the browser console.
+  </div>
+
+  <!--
+    ================================================================
+    EXAMPLE 1 — Single tune
+    Source: flower_of_scotland.abc
+    From: https://github.com/SVPB/svpb-music (branch: 2026)
+    ================================================================
+  -->
+
+  <h2>Single tune: Flower of Scotland</h2>
+  <p>
+    A slow air in 12/8. Demonstrates: <code>%abc-2.2</code> version pragma,
+    <code>I:</code> include directive, <code>%%</code> formatter directives,
+    all the standard header fields, multi-note grace groups
+    (<code>{Gdc}</code>), ties (<code>-</code>), first-note anacrucis
+    inside <code>[|:</code>, and a closed double-bar&nbsp;repeat&nbsp;(<code>:|]</code>).
+  </p>
+  <p class="tune-count">1 tune — 15 lines</p>
+
+  <pre><code class="language-abc">%abc-2.2
+I:abc-include style.abh
+%%landscape 1
+
+X:1
+T:Flower of Scotland
+C:Roy Williamson, arr. J. Montague
+R:Slow Air
+M:12/8
+L:1/8
+K:D
+[|: f {g}f2 e | {Gdc}d3 {e}A3-A2 {g}A {Gdc}d2 f | {gef}e3-e2 {g}e {Gdc}d2 e | {g}f3-f3-f {g}f {gf}g{a}fg |
+{ag}a3 {Gdc}d3-d2 A | {gef}e2 {A}e {g}ede {g}f2 {gf}g {a}f2 e | {Gdc}d3 {e}A3-A2 f {gf}g{a}fg | {ag}a3 {Gdc}d3-d2 f {gf}gfe |
+{gfg}f2 e {Gdc}d3-d2 {G}d {gcd}c2 e | {Gdc}d3-d2 {gdG}d2 :|]</code></pre>
+
+  <!--
+    ================================================================
+    EXAMPLE 2 — Multi-tune file (excerpt)
+    Source: g4_medley_2026.abc  (tunes X:1–X:7 of 18)
+    From: https://github.com/SVPB/svpb-music (branch: 2026)
+    ================================================================
+  -->
+
+  <h2>Multi-tune file: G4 Medley 2026 (tunes 1–7 of 18)</h2>
+  <p>
+    Seven tunes from a pipe-band competition medley, covering all five rhythm
+    types used in the full file. Demonstrates: multiple sequential tunes
+    separated by blank lines, mid-tune metre changes (<code>[M:6/4]</code>,
+    <code>[M:9/8]</code>, etc.), inline tempo changes (<code>[Q:…]</code>),
+    broken rhythms (<code>f&gt;e</code>, <code>d&lt;B</code>),
+    slurred groups (<code>(B2 B4)</code>), dotted-note shortcuts
+    (<code>g/f/e</code>), multiple <code>T:</code> lines on a single tune
+    (title + subtitle), cut-time metre (<code>C|</code>), fermatas
+    (<code>H</code>), and a <code>%%footer</code> directive with
+    substitution variables.
+  </p>
+  <p class="tune-count">7 tunes — ~102 lines (harmonies X:8–X:18 omitted for brevity)</p>
+
+  <pre><code class="language-abc">%abc-2.2
+I:abc-include style.abh
+%%footer &quot;Page $P	SVPB G4 Medley 2026	Generated: $D&quot;
+%%landscape 1
+X:1
+T:Bob Cooper of Winnipeg
+R:March
+C:Bob Worrall, Arr. Malcolm Roux
+Z:abc-transcription Stephen Beitzel, &lt;sbeitzel@pobox.com&gt;, 2025-10-29
+M:4/4
+L:1/8
+Q:&quot;80 bpm&quot;
+K:D
+ {g}Ad | {gfg}f2 {e}fa {e}f2 {g}ed | {gf}g2 {a}g&lt;a {A}B2 {gde}d&gt;B | {g}A2 {GAG}Ad {g}f&lt;a df | {gf}g&gt;f d&lt;{e}B {gef}e2 {g}Ad |
+ {gfg}f2 {e}fa {e}f2 {g}ef | {gf}g&gt;{a}f a&lt;g {A}B2 {gde}d&gt;B | {g}A2 {GAG}Ad {g}d&lt;f {g}f&lt;a | {ef}eA {g}f/e/c {gc}d3 |
+ A | {ag}a2 {fg}f&gt;e {Gdc}d2 {g}ed | {gf}g2 {a}g&lt;a {A}B2 {gde}d&gt;B | {g}A2 {GAG}Ad {g}f&lt;a df | {gf}g&gt;f d&lt;{e}B {gef}e2 {g}A/B/d |
+{ge}f2 {e}fA {g}f2 {gef}e/d/e/f/ [M:6/4] | {gf}g&gt;{a}f a&lt;g {A}(B2 B4) {gde}d&gt;B [M:4/4] | {g}A2 {GAG}Ad {g}d&lt;f {g}f&lt;a [M:2/4] | {ef}eA {g}f/e/c [M:6/8] |[Q:3/8=114] {g}d6 |]
+
+
+X:2
+T:Archie Beag
+R:Jig
+C:Donald Morrison
+M:6/8
+L:1/8
+Q:&quot;114 bpm&quot;
+K:D
+[|: {g}A2 B {g}c{d}c{e}c | {g}dB{G}B {gef}e3 | {g}A2 B {g}c{d}c{e}c | {g}d2c {g}BGB |
+{g}A2 B {g}c{d}c{e}c | {g}dc{G}c {g}B2 f | {g}e2A  {g}dc{G}c | {g}B3 {G}A3 :|]
+[| {gcd}c2d {g}ec{G}c | {g}fd{G}d {gef}e3 | {gcd}c2 d {g}eAe | {g}dc{G}c {g}B3 |
+{gcd}c2d {g}ec{G}c | {g}fd{G}d {gef}e2f |  {g}e2A  {g}dc{G}c | {g}B3 {G}A3 |
+{gcd}c2d {g}ec{G}c | {g}fd{G}d {gef}e3 | {gcd}c2 d {g}eAe | {g}dc{G}c {g}B2 {g}(A |
+A2) B {g}c{d}c{e}c | {g}dc{G}c {g}B2 f | {g}e2A  {g}dc{G}c | {g}B3 {G}A3 |]
+
+X:3
+T:The Radar Racketeer
+C:Murray Blair &amp; Adrian Melvin
+L:1/8
+R:Jig
+M:6/8
+K:D
+Q:&quot;114 bpm&quot;
+[|: {g}f2 B {g}fed | {g}AeA {g}edc | {g}Bf{e}f {g}fed | {g}e2 (f f)ed |
+{g}Bf{e}f {g}fed | {g}AeA {g}edc | {g}Bde {g}faf | {g}edc {g}B3 :|]
+[|:{g}faB {g}fed | {g}AeA {g}edc | B{e}B{G}B d{g}d{G}d | {gef}ede {g}f2 {e}f |
+[1{g}BfB {g}fed | {g}AeA {g}edc | {g}Bde {g}faf | {g}edc {g}B3 :|]
+[2 {g}BfB {g}fed [M:9/8] | {g}AeA {g}edc {g}Bde [M:6/8] | {g}f2 a2 c2 [Q:1/4=70] | {g}B6 |]
+
+X:4
+T:The Parting Glass
+C:Trad
+L:1/8
+R:Air
+M:4/4
+K:D
+Q:&quot;70 bpm&quot;
+{g}fe | {Gdc}d3B {gBd}B2{g}AB | {gc}d2{e}A2 {gef}e3 {g}d/e/ | {g}f3g {fg}fe {g}de | {g}f2 {g}A2 {GAG}A2 {g}fe |
+{Gdc}d3 {g}c/d/ {gBd}B2 {g}AB [M:5/4]| {gc}d2 {c}d2 {gef}e6 [M:3/4] | {g}de {g}Hf2 {ag}Ha2 [M:4/4] [Q:1/4=115] | f6 {g}ef | {g}d4 {e}A4 | {GdG}B8 |]
+
+X:5
+T:PM Sandy Gordon
+C:Bruce Gandy
+L:1/8
+R:Strathspey
+M:4/4
+K:D
+Q:&quot;115 bpm&quot;
+[| {Gdc}d2 {ag}a&gt;e {g}f/e/d {gdG}d&gt;A | {g}B&lt;e {A}e&gt;f {gf}g&gt;e {gcd}c&lt;e | {Gdc}d2 {ag}a&gt;e {g}f/e/d {g}e&gt;f | {gf}g&gt;e a/g/f {gef}e2 {A}e&gt;f |
+{Gdc}d2 {ag}a&gt;e {g}f/e/d {gdG}d&gt;A | {g}B&lt;e {A}e&gt;f {gf}g&gt;e {gcd}c&lt;e | {ag}a&gt;f {gf}g&gt;e {g}f/e/d {gcd}c&lt;{e}A | {g}e&gt;f {a}g/f/e {Gdc}d2 {gdG}d3/2 ||
+f | {ag}a2 {fg}f&gt;e {Gdc}d&gt;e {g}d&gt;A | {g}B&lt;e {A}e&gt;f {gf}g&gt;e {gcd}c&lt;e | {ag}a2 {fg}f&gt;e {Gdc}d&gt;e {g}f&gt;d | {gf}g&gt;e a/g/f {gef}e2 {A}e&gt;f |
+{ag}a2 {fg}f&gt;e {Gdc}d&gt;e {g}d&gt;A | {g}B&lt;e {A}e&gt;f {gf}g&gt;e {gcd}c&lt;e | {ag}a&gt;f {gf}g&gt;e {g}f/e/d {gcd}c&lt;{e}A [M:2/4] | {g}e&gt;f {a}g/f/e [M:C|] [Q:1/2=76] | {Gdc}d4 e4 |]
+
+X:6
+T:The Bouncing Czech
+R:Reel
+L:1/8
+C:Gerry Hanlon
+M:C|
+L:1/8
+Q:&quot;76 bpm&quot;
+K:D
+[| {g}fB{G}Bc {gBd}B2{g}ce | {g}f2{g}fe {g}faed | {g}c{d}A{e}A{d}B {g}A2{g}ce | {g}fa{g}ae {g}faec |
+{g}fB{G}Bc {gBd}B2{g}ce | {g}f2{g}fe {g}faed | {g}cA{g}ce {g}faec | {g}dB{G}Bc {gBd}B2{g}ce ||
+{g}f2{g}fe {g}fa{g}ae | {g}fa{g}ae {g}f2{g}ed | {g}c{d}A{e}A{d}B {g}A2{g}ce | {g}fa{g}ae {g}faec |
+{g}f2{g}fe {g}fa{g}ae | {g}fa{g}ae {g}f2{g}ed | {g}cA{g}ce {g}faec | {g}dB{G}Bc {gBd}B4 |]
+
+X:7
+T:Kelsey&#x27;s Wee Reel
+R:Reel
+L:1/8
+C:Iain Symington
+M:C|
+L:1/8
+Q:&quot;76 bpm&quot;
+K:D
+[| {g}A2 {g}cA {g}ec{g}c{G}c | {g}Aa{g}ae {g}fe{g}fa | {AGAG}A2 {g}cA {g}ec{g}c{G}c | {g}Bc{g}de {g}fe{g}fa |
+{AGAG}A2 {g}cA {g}ec{g}c{G}c | {g}Aa{g}ae {g}fe{g}fa | Aa{g}ae {g}fc{g}c{G}c | {g}Bc{g}de {g}fe{g}fa ||
+Aa{g}aB ac{G}ca | Aa{g}ae {g}fe{g}fa | Aa{g}aB ac{G}ca | Bc{g}de {g}fe{g}fa |
+Aa{g}aB ac{G}ca | faea {g}ac{G}ca | Aa{g}aB ac{G}ca | Bc{g}de {g}fe{g}fa |
+{AGAG}A2 {g}cA {g}ec{g}c{G}c | {g}Aa{g}ae {g}fe{g}fa | G2{g}BG {g}dB{g}B{G}B | {g}Gg{a}gd {g}ed{g}eg |
+{AGAG}A2 {g}cA {g}ec{g}c{G}c | {g}Aa{g}ae {g}fe{g}fa |Aa{g}ae {g}fc{g}c{G}c | {g}Bc{g}de {g}fe{g}dB | {gAGAG}A8 |]
+
+% … file continues with harmony parts for X:3, X:7, and X:4 (X:8–X:18) …</code></pre>
+
+  <!--
+    Prism 1.29.0 core. Must come before any language grammar.
+    https://prismjs.com  (MIT licence)
+    We refer to a local copy to allow for stable and offline development of the grammar.
+    In production use, you'll probably want to refer to this at a CDN URL.
+  -->
+  <script src="prism.min.js"></script>
+
+  <!-- ABC grammar for abc / abcnotation fenced blocks -->
+  <script src="prism-abc.js"></script>
+
+</body>
+</html>
