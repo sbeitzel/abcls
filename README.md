@@ -104,7 +104,7 @@ Then use `class="language-abc"` on your code blocks.
 Requirements: [Swift](https://www.swift.org) 6.0 or later.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/abcls.git
+git clone https://github.com/sbeitzel/abcls.git
 cd abcls
 swift build -c release
 ```
@@ -205,7 +205,7 @@ We do not claim to have invented anything we got from somewhere else.
 
 MIT. See [LICENSE](LICENSE).
 
-Copyright © (c) 2026 Stephen Beitzel and ABCLS Contributors.
+Copyright © 2026 Stephen Beitzel and ABCLS Contributors.
 
 ---
 
