@@ -205,7 +205,7 @@ We do not claim to have invented anything we got from somewhere else.
 
 MIT. See [LICENSE](LICENSE).
 
-Copyright (c) 2025 ABCLS Contributors.
+Copyright © (c) 2026 Stephen Beitzel and ABCLS Contributors.
 
 ---
 

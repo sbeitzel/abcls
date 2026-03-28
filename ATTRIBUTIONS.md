@@ -6,6 +6,16 @@ that source is named here and in the relevant source files.
 
 ---
 
+## Project author
+
+**Stephen Beitzel** is the author and project lead of abcls. The project's
+scope, principles, architecture, and direction are his. He defined what
+this project is and — equally importantly — what it is not. He established
+the honesty policy that governs how all contributions, including AI-assisted
+ones, are attributed. Steering a project is authorship.
+
+---
+
 ## The ABC notation standard
 
 The ABC music notation standard was created by [Chris Walshaw](http://www.walshaw.plus.com/)

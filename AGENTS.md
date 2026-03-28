@@ -154,6 +154,7 @@ Early development. No code has been written yet. The following exists:
 
 | Name / Project | Role | Link |
 |---|---|---|
+| [Stephen Beitzel](https://github.com/sbeitzel) | Project author and lead | [mechadarwin.com](https://mechadarwin.com) |
 | [Chris Walshaw](http://www.walshaw.plus.com/) | Creator of ABC notation | [walshaw.plus.com](http://www.walshaw.plus.com/) |
 | [NriotHrreion](https://github.com/NriotHrreion) | Author of `highlightjs-abc` | [github.com/NriotHrreion](https://github.com/NriotHrreion) |
 | [`highlightjs-abc`](https://github.com/NriotHrreion/highlightjs-abc) | Prior art for ABC tokenization | [github.com/NriotHrreion/highlightjs-abc](https://github.com/NriotHrreion/highlightjs-abc) |
