@@ -110,7 +110,7 @@ other work.
 
 ## Current project status
 
-Early development. No code has been written yet. The following exists:
+Early development. The following exists:
 
 - Directory scaffold (`Sources/`, `Tests/`, `Editors/`, `Documentation/`)
 - [LICENSE](LICENSE) (MIT)
@@ -118,13 +118,15 @@ Early development. No code has been written yet. The following exists:
 - [NOTES.md](NOTES.md) (comprehensive working notes)
 - [ATTRIBUTIONS.md](ATTRIBUTIONS.md)
 - [CLAUDE.md](CLAUDE.md) (Claude-specific session briefing)
+- `Editors/prism/prism-abc.js` — Prism.js grammar for ABC ✓
+- `Editors/prism/test.html` — grammar test harness ✓
 - Git repository initialized; not yet pushed to GitHub
 
 ---
 
 ## What comes next (MVP priority order)
 
-1. `prism-abc.js` — Prism grammar for syntax highlighting
+1. ~~`prism-abc.js` — Prism grammar for syntax highlighting~~ ✓ done
 2. `Package.swift` — Swift package manifest
 3. Incremental, error-tolerant ABC parser (`ABCParser`)
 4. LSP implementation (`ABCLanguageServer`)

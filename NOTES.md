@@ -340,7 +340,7 @@ automatically by watching the GitHub repo.
 ## Features (priority order)
 
 ### MVP
-1. `prism-abc.js` — Prism grammar for syntax highlighting
+1. ~~`prism-abc.js` — Prism grammar for syntax highlighting~~ ✓ done (`Editors/prism/`)
 2. Incremental, error-tolerant ABC parser (Swift)
 3. Diagnostics for structural errors
 4. Hover with key/meter/pitch information
@@ -369,6 +369,22 @@ automatically by watching the GitHub repo.
 - Dialect support strategy — configuration file per project, or inferred
   from the renderer the user specifies?
 - Custom domain for documentation site (TBD)
+
+---
+
+## Implementation notes
+
+### prism-abc.js — Prism reserved key collision
+
+In [Prism.js](https://prismjs.com), the key `rest` is reserved in every
+grammar object. When Prism encounters `grammar.rest`, it copies all
+properties of that object directly onto the grammar and deletes the key —
+a mechanism for composing grammars. Any language grammar that names a token
+`rest` will silently break at tokenisation time.
+
+The ABC rest-note token (`z`, `Z`, `x`) is therefore named `'abc-rest'` in
+`prism-abc.js`. This is a non-obvious constraint; keep it in mind if the
+grammar is refactored or ported.
 
 ---
 
