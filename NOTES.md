@@ -228,18 +228,27 @@ ABCLS/
 └── NOTES.md
 ```
 
-Key architectural decision: `ABCParser` is a standalone library with no
-LSP dependency. It can be used independently by other tools (linters,
+Key architectural decisions: `ABCParser` is a standalone library with no
+LSP dependency; it is backed by a
+[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar. It can be used independently by other tools (linters,
 formatters, renderers) and published separately to the
 [Swift Package Index](https://swiftpackageindex.com).
 
 ### ABCParser responsibilities
-- Incremental, error-tolerant parsing of ABC files
+- Incremental, error-tolerant parsing of ABC files, backed by a
+  [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar
 - Multi-tune file support (`.abc` files commonly contain hundreds of tunes)
 - Key-signature state propagation through the note stream (`K:` field
   retroactively determines accidentals in the body)
 - Dialect configuration (abcjs, abc2ps, EasyABC each accept different
   supersets of the 2011 standard)
+
+The Tree-sitter grammar for ABC does not yet exist and must be written as
+part of this project. It lives alongside `ABCParser` in the source tree.
+As a side benefit, the grammar also serves
+[Neovim](https://neovim.io)'s native tree-sitter highlighting once
+published to the [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
+grammar registry.
 
 ### ABCLanguageServer responsibilities
 - LSP protocol implementation (stdin/stdout, JSON-RPC)
@@ -362,10 +371,6 @@ automatically by watching the GitHub repo.
   - Community implementations (to be evaluated)
   - Rolling a minimal JSON-RPC layer by hand (LSP over stdio is not
     complex and avoids a heavy dependency)
-- [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar as the
-  parser foundation? A tree-sitter grammar for ABC does not exist; writing
-  one would also serve Neovim's native tree-sitter highlighting. Worth
-  considering as the parser backend, though it adds toolchain complexity.
 - Dialect support strategy — configuration file per project, or inferred
   from the renderer the user specifies?
 - Custom domain for documentation site (TBD)
