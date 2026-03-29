@@ -98,6 +98,12 @@ other work.
 - **`ABCParser` is a standalone library** with no LSP dependency. It can
   be used independently by other tools and published separately to the
   [Swift Package Index](https://swiftpackageindex.com).
+- **`ABCParser` is backed by a [Tree-sitter](https://tree-sitter.github.io/tree-sitter/)
+  grammar.** The ABC Tree-sitter grammar does not yet exist and must be
+  written as part of this project. As a side benefit it also serves
+  [Neovim](https://neovim.io)'s native tree-sitter highlighting once
+  published to the [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
+  registry.
 - **Attribution to Claude is explicit and prominent**, not buried. See
   [ATTRIBUTIONS.md](ATTRIBUTIONS.md) and the honesty section of
   [README.md](README.md).
@@ -106,21 +112,23 @@ other work.
 
 ## Current project status
 
-Early development. No code has been written yet. The following exists:
+Early development. The following exists:
 
 - Directory scaffold (`Sources/`, `Tests/`, `Editors/`, `Documentation/`)
 - [LICENSE](LICENSE) (MIT)
 - [README.md](README.md)
 - [NOTES.md](NOTES.md) (comprehensive working notes)
 - [ATTRIBUTIONS.md](ATTRIBUTIONS.md)
-- Git repository initialized; not yet pushed to GitHub
 - [AGENTS.md](AGENTS.md) (AI agent briefing for all agents)
+- `Editors/prism/prism-abc.js` — Prism.js grammar for ABC ✓
+- `Editors/prism/test.html` — grammar test harness ✓
+- Git repository initialized; not yet pushed to GitHub
 
 ---
 
 ## What comes next (MVP priority order)
 
-1. `prism-abc.js` — Prism grammar for syntax highlighting
+1. ~~`prism-abc.js` — Prism grammar for syntax highlighting~~ ✓ done
 2. `Package.swift` — Swift package manifest
 3. Incremental, error-tolerant ABC parser (`ABCParser`)
 4. LSP implementation (`ABCLanguageServer`)
